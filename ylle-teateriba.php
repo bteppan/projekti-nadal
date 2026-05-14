@@ -23,7 +23,7 @@ function yt_admin_menu(){
 // 2. Admin lehe vaade ja seadete salvestamine (Vorm ja lisapunktid)
 function yt_admin_page() {
     // Kui vorm on esitatud, salvestame andmed
-    if (isset($_POST['yt_sumbit'])) {
+    if (isset($_POST['yt_submit'])) {
 
 	check_admin_referer('yt_save_settings');
         update_option('yt_text', sanitize_text_field($_POST['yt_text']));
@@ -69,8 +69,8 @@ function yt_admin_page() {
                     <td><input type="checkbox" name="yt_home_only" id="yt_home_only" value="1" <?php checked('1', $home_only); ?> /></td>
                 </tr>
             </table>
-            <p class="sumbit">
-                <input type="sumbit" name="yt_sumbit" class="button button-primary" value="Salvesta muudatused" />
+            <p class="submit">
+                <input type="submit" name="yt_submit" class="button button-primary" value="Salvesta muudatused" />
             </p>
         </form>
     </div>
@@ -139,4 +139,4 @@ function yt_display_bar() {
     </div>
     <?php
 }
-8?>
+?>
