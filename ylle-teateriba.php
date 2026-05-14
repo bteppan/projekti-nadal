@@ -1,3 +1,4 @@
+
 <?php
 /**
  * Plugin Name: Ylle Teateriba
@@ -8,19 +9,28 @@
 
 // 1. Loome admin menüüsse lingi
 add_action('admin_menu', 'yt_admin_menu');
-function yt_admin_menu() {
-    add_menu_page('Ylle teateriba', 'Ylle teateriba', 'manage_options', 'ylle-teateriba', 'yt_admin_page', 'dashicons-megaphone', 100);
+function yt_admin_menu(){
+   add_menu_page(
+	'Ylle teateriba',
+	'Ylle teateriba',
+	'manage_options',
+	'ylle_teateriba',
+	'yt_admin_page',
+	'dashicons-megaphone',
+	100);
 }
 
 // 2. Admin lehe vaade ja seadete salvestamine (Vorm ja lisapunktid)
 function yt_admin_page() {
     // Kui vorm on esitatud, salvestame andmed
     if (isset($_POST['yt_sumbit'])) {
+
+	check_admin_referer('yt_save_settings');
         update_option('yt_text', sanitize_text_field($_POST['yt_text']));
         update_option('yt_bg_color', sanitize_hex_color($_POST['yt_bg_color']));
         update_option('yt_text_color', sanitize_hex_color($_POST['yt_text_color']));
         // Lisapunktid: sisse/välja ja ainult avalehel
-        update_option('yt_enable', isset($_POST['yt_home_only']) ? '1' : '0');
+        update_option('yt_enable', isset($_POST['yt_enable']) ? '1' : '0');
         update_option('yt_home_only', isset($_POST['yt_home_only']) ? '1' : '0');
 
         echo '<div class="updated"><p>Seaded salvestatud!</p></div>';
@@ -36,6 +46,7 @@ function yt_admin_page() {
     <div class="wrap">
         <h1>Ylle teateriba seaded</h1>
         <form method="post" action="">
+            <?php wp_nonce_field('yt_save_settings'); ?>
             <table class="form-table">
                 <tr>
                     <th><label for="yt_enable">Lülita teateriba sisse (Enable)</label></th>
@@ -112,7 +123,7 @@ function yt_display_bar() {
 	    position: absolute;
 	    right: 15px;
 	    top: 50%;
-	    transform: translateY(-50%);
+	   8 transform: translateY(-50%);
 	    cursor: pointer;
 	    font-weight: bold;
 	    font-size: 20px;
@@ -128,4 +139,4 @@ function yt_display_bar() {
     </div>
     <?php
 }
-?>
+8?>
