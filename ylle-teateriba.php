@@ -75,8 +75,9 @@ function yt_display_bar_fallback() {
     // Kui teema ei kasuta wp_body_open funktsiooni, siis prindime koodi headis.
     // Eelistatud on wp_body_open, seega kontrollime, kas see on olemas.
     if (!did_action('wp_body_open')) {
-        yt_display_bar();
+        return;
     }
+    yt_display_bar();
 }
 
 function yt_display_bar() {
@@ -97,7 +98,7 @@ function yt_display_bar() {
     <style>
         #yt-notice-bar {
 	    background-color: <?php echo esc_attr($bg_color); ?>;
-	    color: <?php echo esc_attr($bg_color); ?>;
+	    color: <?php echo esc_attr($text_color); ?>;
 	    text-align: center;
    	    padding: 12px 40px; /* Jätame ruumi sulgemise nupule */
 	    position: relative;
